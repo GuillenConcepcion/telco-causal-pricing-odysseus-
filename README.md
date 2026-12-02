@@ -12,6 +12,7 @@
     <a href="https://www.linkedin.com/in/guillen-concepcion-25266b127">LinkedIn</a> •
     <a href="https://github.com/GuillenConcepcion">GitHub</a> •
     <a href="https://github.com/GuillenConcepcion/telco-causal-pricing-odysseus-">Repositorio Oficial</a> •
+    <a href="https://www.linkedin.com/feed/update/urn:li:activity:7533943942086733824/">Post LinkedIn</a> •
     <a href="mailto:guillenconcepcion@gmail.com">guillenconcepcion@gmail.com</a>
   </p>
   <p>
