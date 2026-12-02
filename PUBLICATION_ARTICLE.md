@@ -2,7 +2,7 @@
 
 **Author:** [Guillén Concepción](https://www.linkedin.com/in/guillen-concepcion-25266b127) — *Senior Data Scientist & MLOps Engineer*  
 **Contact:** [LinkedIn](https://www.linkedin.com/in/guillen-concepcion-25266b127) • [GitHub](https://github.com/GuillenConcepcion) • `guillenconcepcion@gmail.com`  
-**Repository:** [GuillenConcepcion/telco-causal-pricing-odysseus-](https://github.com/GuillenConcepcion/telco-causal-pricing-odysseus-) • [`README.md`](file:///d:/LabD/Proyecto%20Odysseus/experiments/telco-causal-pricing-odysseus/README.md)
+**Repository:** [GuillenConcepcion/telco-causal-pricing-odysseus-](https://github.com/GuillenConcepcion/telco-causal-pricing-odysseus-) • [`README.md`](README.md)
 
 ---
 
@@ -30,14 +30,14 @@ Moreover, observational pricing data suffers from **price endogeneity**: histori
 ## 2. Materials & Methods
 
 ### 2.1 End-to-End Architecture
-The platform separates offline causal discovery from low-latency online serving ([`reports/architecture_end_to_end.html`](file:///d:/LabD/Proyecto%20Odysseus/experiments/telco-causal-pricing-odysseus/reports/architecture_end_to_end.html)):
+The platform separates offline causal discovery from low-latency online serving ([`reports/architecture_end_to_end.html`](reports/architecture_end_to_end.html)):
 * **Local PII-Safe NLP Layer (`odysseus_nlp/`):** Scrubs emails, phone numbers, and account IDs (`[EMAIL]`, `[PHONE]`, `[ACCOUNT_ID]`) prior to ABSA extraction (`billing_shock`, `plan_downgrade`, `network_quality`, `general_support`), aggregating historical signals via exponential decay ($\tau = 30\text{ days}$) into a bounded Price Sensitivity Index $PSI_{it} \in [0, 1]$ without future leakage.
 * **NLP Benchmark Layer (`odysseus_nlp/sklearn_nlp_baseline.py`):** Evaluates `TfidfVectorizer(1,2)` + `LogisticRegression` / `Ridge` under **`GroupKFold(5, groups=customer_id)`** on the exact same `3,120`-ticket corpus to benchmark classic supervised NLP against causal ABSA.
 * **Hierarchical Bayesian Elasticity (`src/causal/bayesian_elasticity.py`):** Estimates segment-level own-price elasticities $\beta_s$ modulated by $PSI_{it}$:
   $$\beta^{\text{eff}}_{is} = \beta_s \cdot \left(1 + \gamma_{\text{PSI}} \cdot (PSI_{it} - 0.42)\right)$$
   with directional economic bounds ($\beta_s \le -0.05$, $\gamma_{\text{PSI}} \ge 0$, $\beta_{\text{comp}} \le 0$).
 * **Causal Validation (`src/causal/dml_validation.py`):** Uses **Cross-Fitted DML-IV** (Chernozhukov et al., 2018) with **`GroupKFold(groups=customer_id)`** on the observed binary outcome `retained`, instrumenting price variation via wholesale spectrum cost shocks (`wholesale_spectrum_cost_idx`) and verifying exclusion/relevance via a **Placebo Permutation Test**.
-* **Prescriptive Decision Artifact (`src/optimization/decision_artifact.py`):** Evaluates discrete commercial policies (`ACT_INFLATION_INDEX_PLUS_6`, `ACT_STATUS_QUO`, `ACT_VALUE_BONUS_5G`, `ACT_RETENTION_DISCOUNT_10`, `ACT_VIP_SAVE_15`) via the shared [`retention_kernel.py`](file:///d:/LabD/Proyecto%20Odysseus/experiments/telco-causal-pricing-odysseus/src/causal/retention_kernel.py), emitting **`[P05, P95]`** uncertainty intervals and explicit **`guardrail_violated` / `escalation_required`** HITL flags.
+* **Prescriptive Decision Artifact (`src/optimization/decision_artifact.py`):** Evaluates discrete commercial policies (`ACT_INFLATION_INDEX_PLUS_6`, `ACT_STATUS_QUO`, `ACT_VALUE_BONUS_5G`, `ACT_RETENTION_DISCOUNT_10`, `ACT_VIP_SAVE_15`) via the shared [`retention_kernel.py`](src/causal/retention_kernel.py), emitting **`[P05, P95]`** uncertainty intervals and explicit **`guardrail_violated` / `escalation_required`** HITL flags.
 
 ---
 

@@ -40,7 +40,7 @@
 > * **Artefacto Prescriptivo por Cliente (`TelcoIntelligentDecisionArtifact`, `N=1,200`):** **`+6.71 %` de LTV Neto** (**`+30,872.36 €`** vs. *Status Quo*) con bandas de riesgo **`[P05, P95]`**, escalamiento **HITL** ante violación de *guardrails* y **`-0.054 pp`** menos de *churn* frente a una subida uniforme del `+6 %`.
 > * **Rigor Causal & Privacidad:** `0 %` exposición de PII, `GroupKFold` libre de *panel leakage*, instrumento fuerte ($F = 11,484.99 \gg 10$) y Test Placebo superado ($F_{\text{placebo}} = 0.47$).
 >
-> 📊 **Presentación para Directores (C-Level):** [`EXECUTIVE_REPORT.md`](file:///d:/LabD/Proyecto%20Odysseus/experiments/telco-causal-pricing-odysseus/EXECUTIVE_REPORT.md) *(Análisis CoNVO, 3 Actos, Fórmulas Técnicas, Métricas y Glosario)*
+> 📊 **Presentación para Directores (C-Level):** [`EXECUTIVE_REPORT.md`](EXECUTIVE_REPORT.md) *(Análisis CoNVO, 3 Actos, Fórmulas Técnicas, Métricas y Glosario)*
 
 ---
 
@@ -54,7 +54,7 @@ Este proyecto demuestra cómo convertir **texto no estructurado** (tickets de so
 
 ---
 
-## 2. Arquitectura End-to-End ([Ver Diagrama HTML5 Interactivo](file:///d:/LabD/Proyecto%20Odysseus/experiments/telco-causal-pricing-odysseus/reports/architecture_end_to_end.html))
+## 2. Arquitectura End-to-End ([Ver Diagrama HTML5 Interactivo](reports/architecture_end_to_end.html))
 
 ```mermaid
 flowchart LR
@@ -89,8 +89,8 @@ La capa de características usa **Feast** para eliminar el desfase entre entrena
 
 ## 3. Resultados Empíricos Verificados (12 Micro-Segmentos `Plan x Banda PSI`)
 
-* **Validación Causal DML-IV (`GroupKFold` + `retained` real, [`reports/cate_iv_curve.csv`](file:///d:/LabD/Proyecto%20Odysseus/experiments/telco-causal-pricing-odysseus/reports/cate_iv_curve.csv)):** Estadístico $F$ de primera etapa = **`11,484.99`** ($> 10$), `Test Placebo F = 0.47` (aprobado) y `ATE Causal = -0.0152`.
-* **Impacto en LTV a 12 Meses ([`reports/ltv_optimization_summary.csv`](file:///d:/LabD/Proyecto%20Odysseus/experiments/telco-causal-pricing-odysseus/reports/ltv_optimization_summary.csv)):**
+* **Validación Causal DML-IV (`GroupKFold` + `retained` real, [`reports/cate_iv_curve.csv`](reports/cate_iv_curve.csv)):** Estadístico $F$ de primera etapa = **`11,484.99`** ($> 10$), `Test Placebo F = 0.47` (aprobado) y `ATE Causal = -0.0152`.
+* **Impacto en LTV a 12 Meses ([`reports/ltv_optimization_summary.csv`](reports/ltv_optimization_summary.csv)):**
 
 | Segmento (`Plan | Banda PSI`) | Clientes ($N$) | Tarifa Actual (€) | Tarifa Óptima (€) | Uplift LTV (%) |
 | :--- | :---: | :---: | :---: | :---: |
@@ -104,14 +104,14 @@ La capa de características usa **Feast** para eliminar el desfase entre entrena
 
 ## 4. Notebooks de Análisis Profundo (Ejecutados)
 
-1. [`notebooks/01_eda_and_panel_design.ipynb`](file:///d:/LabD/Proyecto%20Odysseus/experiments/telco-causal-pricing-odysseus/notebooks/01_eda_and_panel_design.ipynb): Estadística robusta no paramétrica (**Mediana e IQR**), asimetría de consumo y verificación gráfica de relevancia del instrumento exógeno `cost_shock_iv`.
-2. [`notebooks/02_nlp_price_sensitivity_validation.ipynb`](file:///d:/LabD/Proyecto%20Odysseus/experiments/telco-causal-pricing-odysseus/notebooks/02_nlp_price_sensitivity_validation.ipynb): Acuerdo con *Golden Set* (**Kappa de Cohen $\kappa$** y **Spearman $\rho$**) y contraste **Chi-Cuadrado ($\chi^2$)** de *churn* por banda de $PSI$.
-3. [`notebooks/03_counterfactual_revenue_simulation.ipynb`](file:///d:/LabD/Proyecto%20Odysseus/experiments/telco-causal-pricing-odysseus/notebooks/03_counterfactual_revenue_simulation.ipynb): Curva causal heterogénea **`CATE vs. PSI`** con bandas al 95 % y comparativa de **LTV Baseline vs. Optimizado** por plan.
-4. [`notebooks/04_sensitivity_and_stress_analysis.ipynb`](file:///d:/LabD/Proyecto%20Odysseus/experiments/telco-causal-pricing-odysseus/notebooks/04_sensitivity_and_stress_analysis.ipynb): Análisis de sensibilidad multidimensional, Frontera de Pareto, Diagrama Tornado y calibración de vida media $\tau$.
+1. [`notebooks/01_eda_and_panel_design.ipynb`](notebooks/01_eda_and_panel_design.ipynb): Estadística robusta no paramétrica (**Mediana e IQR**), asimetría de consumo y verificación gráfica de relevancia del instrumento exógeno `cost_shock_iv`.
+2. [`notebooks/02_nlp_price_sensitivity_validation.ipynb`](notebooks/02_nlp_price_sensitivity_validation.ipynb): Acuerdo con *Golden Set* (**Kappa de Cohen $\kappa$** y **Spearman $\rho$**) y contraste **Chi-Cuadrado ($\chi^2$)** de *churn* por banda de $PSI$.
+3. [`notebooks/03_counterfactual_revenue_simulation.ipynb`](notebooks/03_counterfactual_revenue_simulation.ipynb): Curva causal heterogénea **`CATE vs. PSI`** con bandas al 95 % y comparativa de **LTV Baseline vs. Optimizado** por plan.
+4. [`notebooks/04_sensitivity_and_stress_analysis.ipynb`](notebooks/04_sensitivity_and_stress_analysis.ipynb): Análisis de sensibilidad multidimensional, Frontera de Pareto, Diagrama Tornado y calibración de vida media $\tau$.
 
 ---
 
-## 🔬 5. Análisis de Sensibilidad e Ilustraciones ([Reporte Completo y Mejoras](file:///d:/LabD/Proyecto%20Odysseus/experiments/telco-causal-pricing-odysseus/SENSITIVITY_ANALYSIS_AND_IMPROVEMENTS.md))
+## 🔬 5. Análisis de Sensibilidad e Ilustraciones ([Reporte Completo y Mejoras](SENSITIVITY_ANALYSIS_AND_IMPROVEMENTS.md))
 
 | Sensibilidad Precio vs. LTV & Churn por Banda PSI | Frontera de Pareto & Diagrama Tornado de Parámetros |
 | :---: | :---: |
@@ -121,7 +121,7 @@ La capa de características usa **Feast** para eliminar el desfase entre entrena
 | **Análisis Textual ABSA & N-Gramas TF-IDF (`3,120` Tickets)** | **Resumen del Corpus Textual (`odysseus_nlp/textual_corpus_analysis.py`)** |
 | <img src="reports/figures/05_textual_corpus_absa_analysis.png" width="100%"/> | • `3,120` tickets (`1,111` clientes; mediana `12.0` palabras, IQR `5.0`)<br/>• `plan_downgrade` (`PSI_med=0.513`, `n=409`) y `billing_shock` (`PSI_med=0.409`, `n=447`)<br/>• `27.44%` menciones de precio • `5.96%` amenaza de migración |
 | **Benchmark NLP (Sklearn vs ABSA) & Artefacto Prescriptivo** | **Artefactos Interactivos & Capturas HTML5** |
-| <img src="reports/figures/06_nlp_benchmark_and_decision_artifact.png" width="100%"/> | • **Cockpit Ejecutivo HTML5 (5 Tabs):** [`reports/telco_causal_pricing_dashboard.html`](file:///d:/LabD/Proyecto%20Odysseus/experiments/telco-causal-pricing-odysseus/reports/telco_causal_pricing_dashboard.html)<br/>• **Arquitectura End-to-End HTML5:** [`reports/architecture_end_to_end.html`](file:///d:/LabD/Proyecto%20Odysseus/experiments/telco-causal-pricing-odysseus/reports/architecture_end_to_end.html)<br/>• **Benchmark NLP (`GroupKFold`):** `Macro-F1 = 1.00` • `Churn Texto AUC = 0.513` • `Ridge ρ = 0.516` vs `ABSA ρ = 0.377`<br/>• **Decision Artifact (`N=1,200`):** `+30,872.36 EUR` (`+6.71%` Neto, `[P05, P95]`, banderas HITL) |
+| <img src="reports/figures/06_nlp_benchmark_and_decision_artifact.png" width="100%"/> | • **Cockpit Ejecutivo HTML5 (5 Tabs):** [`reports/telco_causal_pricing_dashboard.html`](reports/telco_causal_pricing_dashboard.html)<br/>• **Arquitectura End-to-End HTML5:** [`reports/architecture_end_to_end.html`](reports/architecture_end_to_end.html)<br/>• **Benchmark NLP (`GroupKFold`):** `Macro-F1 = 1.00` • `Churn Texto AUC = 0.513` • `Ridge ρ = 0.516` vs `ABSA ρ = 0.377`<br/>• **Decision Artifact (`N=1,200`):** `+30,872.36 EUR` (`+6.71%` Neto, `[P05, P95]`, banderas HITL) |
 
 ---
 
@@ -154,7 +154,7 @@ A diferencia de los proyectos públicos que fragmentan el análisis en **noteboo
 | :--- | :--- | :--- |
 | **[Guardrailed Elasticity Pricing (arXiv, dic. 2025)](https://arxiv.org/html/2512.20932v1)** | Elasticidad bayesiana jerárquica + optimización con guardrails de *churn* y señal temprana en soporte. | Implementado productivamente vía `PSI_NLP` + `TelcoIntelligentDecisionArtifact` con banderas `guardrail_violated` / `escalation_required` e intervalos de riesgo al 90 % (`[P05, P95]`). |
 | **[EconML — Customer Segmentation & Pricing](https://github.com/py-why/EconML/blob/main/notebooks/CustomerScenarios/Case%20Study%20-%20Customer%20Segmentation%20at%20An%20Online%20Media%20Company.ipynb)** | `LinearDML` / `CausalForestDML` para segmentación heterogénea y política óptima de descuentos. | Extendido con **Validación IV (`wholesale_spectrum_cost_idx`)**, Test Placebo de Permutación y benchmark cuantitativo contra una **política uniforme (`+6%` flat)**. |
-| **[PyMC Labs — Dynamic Pricing Across Regions](https://pathmc.pymc-labs.com/docs/examples/applied-models/dynamic_pricing.html)** | DAG causal de precios y diagnóstico visual de la *"trampa del coeficiente de precio positivo"* en OLS. | Resuelto mediante ortogonalización DML-IV (`ate_naive_without_iv` vs. `ate_dml_iv_causal`) y priors direccionales económicos en [`bayesian_elasticity.py`](file:///d:/LabD/Proyecto%20Odysseus/experiments/telco-causal-pricing-odysseus/src/causal/bayesian_elasticity.py). |
+| **[PyMC Labs — Dynamic Pricing Across Regions](https://pathmc.pymc-labs.com/docs/examples/applied-models/dynamic_pricing.html)** | DAG causal de precios y diagnóstico visual de la *"trampa del coeficiente de precio positivo"* en OLS. | Resuelto mediante ortogonalización DML-IV (`ate_naive_without_iv` vs. `ate_dml_iv_causal`) y priors direccionales económicos en [`bayesian_elasticity.py`](src/causal/bayesian_elasticity.py). |
 | **[burningcost/bayesian-pricing](https://github.com/burningcost/bayesian-pricing)** & **[Dr. Juan Camilo Orduz](https://juanitorduz.github.io/)** | *Partial Pooling* en PyMC para retención en segmentos con pocos datos (*thin data*) y visualización posterior. | Combinado con Feature Store (**Feast + Redis**), FastAPI (`/decision/prescribe`, `/monitoring/drift`) y Dashboard interactivo Streamlit / HTML5. |
 
 ---

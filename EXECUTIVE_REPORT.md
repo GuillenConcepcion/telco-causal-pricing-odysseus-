@@ -28,7 +28,7 @@
 ## 🏛️ 2. Narrativa Ejecutiva en 3 Actos
 
 ### Acto I — El Problema Oculto: Por qué la Media de Mercado Engaña
-En los `3,120` tickets auditados ([`reports/textual_analysis_report.json`](file:///d:/LabD/Proyecto%20Odysseus/experiments/telco-causal-pricing-odysseus/reports/textual_analysis_report.json)), el **`27.44%`** menciona explícitamente precios, facturas o recargos y el **`5.96%`** amenaza directamente con migrar a un competidor. Al cruzar el análisis textual (**ABSA**) con la fuga histórica observada:
+En los `3,120` tickets auditados ([`reports/textual_analysis_report.json`](reports/textual_analysis_report.json)), el **`27.44%`** menciona explícitamente precios, facturas o recargos y el **`5.96%`** amenaza directamente con migrar a un competidor. Al cruzar el análisis textual (**ABSA**) con la fuga histórica observada:
 * Los tickets de **`plan_downgrade`** ($n = 409$, `13.1%`) presentan una mediana de sensibilidad de **`PSI = 0.513`** y una tasa de *churn* histórica del **`13.94%`**.
 * Los tickets de **`billing_shock`** ($n = 447$, `14.3%`) alcanzan **`PSI = 0.409`**.
 * Las incidencias puramente técnicas (**`network_quality`**, $n = 1,702$, `54.5%`) mantienen un **`PSI = 0.143`**, demostrando que el motor NLP **no confunde** fallas técnicas con sensibilidad al precio.
@@ -40,7 +40,7 @@ En los `3,120` tickets auditados ([`reports/textual_analysis_report.json`](file:
 2. **Validación Causal Anti-Sesgo:** Corrige la endogeneidad de descuentos pasados usando choques exógenos de costos mayoristas (`cost_shock_iv`), demostrando que cuando $PSI = 0.0$ el efecto del precio sobre la retención es prácticamente nulo ($\hat{\tau} = -0.0007$), mientras que cuando $PSI = 1.0$ la pérdida de retención se dispara ($\hat{\tau} = -0.2532$).
 3. **Optimización de Portafolio (`12` Micro-Segmentos `Plan × Banda PSI`):** Asigna tarifas diferenciadas maximizando el LTV esperado a 12 meses bajo bandas de $\pm 15\%$ y techo de *churn*.
 
-### Acto III — Resultados Financieros por Micro-Segmento ([`reports/ltv_optimization_summary.csv`](file:///d:/LabD/Proyecto%20Odysseus/experiments/telco-causal-pricing-odysseus/reports/ltv_optimization_summary.csv))
+### Acto III — Resultados Financieros por Micro-Segmento ([`reports/ltv_optimization_summary.csv`](reports/ltv_optimization_summary.csv))
 
 | Micro-Segmento (`Plan \| Banda PSI`) | Clientes ($N$) | Tarifa Actual (€) | Tarifa Óptima (€) | Churn Base $\rightarrow$ Óptimo | LTV 12m Base (€) | LTV 12m Óptimo (€) | Uplift LTV (%) |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
