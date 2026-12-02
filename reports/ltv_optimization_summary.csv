@@ -1,0 +1,13 @@
+segment_label,plan_segment,psi_band,n_customers,current_price,optimal_price,baseline_churn,optimal_churn,baseline_ltv,optimal_ltv,ltv_uplift_pct
+Convergent_Pro | Inelastico,Convergent_Pro,Inelastico,124,91.0,104.64,0.0345,0.0347,625.49,755.72,20.82
+Convergent_Pro | Moderado,Convergent_Pro,Moderado,51,89.79,103.26,0.0418,0.0421,586.27,708.81,20.9
+Convergent_Pro | Critico,Convergent_Pro,Critico,7,91.85,105.63,0.0479,0.0482,582.57,703.03,20.68
+Fiber_300 | Inelastico,Fiber_300,Inelastico,288,49.32,56.72,0.0206,0.021,360.74,437.33,21.23
+Fiber_300 | Moderado,Fiber_300,Moderado,95,49.55,56.99,0.0258,0.0263,351.24,425.41,21.12
+Fiber_300 | Critico,Fiber_300,Critico,22,49.71,57.17,0.027,0.0275,350.27,424.01,21.05
+Fiber_500 | Inelastico,Fiber_500,Inelastico,169,65.44,75.25,0.0228,0.0236,491.41,590.04,20.07
+Fiber_500 | Moderado,Fiber_500,Moderado,69,64.62,74.31,0.0258,0.0267,473.92,569.05,20.07
+Fiber_500 | Critico,Fiber_500,Critico,11,65.62,75.47,0.0297,0.0308,472.41,566.17,19.85
+Mobile_Basic | Inelastico,Mobile_Basic,Inelastico,255,29.93,34.42,0.0082,0.0085,238.16,288.65,21.2
+Mobile_Basic | Moderado,Mobile_Basic,Moderado,93,30.1,34.61,0.0105,0.0109,236.47,286.31,21.08
+Mobile_Basic | Critico,Mobile_Basic,Critico,16,30.7,35.3,0.0113,0.0118,241.94,292.44,20.87

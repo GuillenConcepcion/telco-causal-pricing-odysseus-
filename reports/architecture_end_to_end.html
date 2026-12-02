@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Arquitectura End-to-End — Telco Causal Pricing & LTV Optimization (Odysseus)</title>
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+  <style>
+    :root {
+      --bg: #0b1220;
+      --surface: #111a2e;
+      --surface-2: #17233d;
+      --border: #253659;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --teal: #14b8a6;
+      --violet: #a78bfa;
+      --amber: #f59e0b;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: radial-gradient(circle at top right, #162447 0%, var(--bg) 55%);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 2rem 1.25rem 4rem;
+    }
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+    header {
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.12), rgba(167, 139, 250, 0.10));
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.75rem 2rem;
+      margin-bottom: 1.75rem;
+    }
+    .eyebrow {
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--teal);
+      margin-bottom: 0.35rem;
+    }
+    h1 {
+      margin: 0 0 0.5rem;
+      font-size: 1.75rem;
+      font-weight: 700;
+    }
+    .subtitle {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.96rem;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.5rem 1.75rem;
+      margin-bottom: 1.5rem;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.28);
+    }
+    h2 {
+      margin-top: 0;
+      font-size: 1.2rem;
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .mermaid-wrap {
+      background: #0f172a;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.25rem;
+      overflow-x: auto;
+      text-align: center;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 0.75rem;
+      font-size: 0.92rem;
+    }
+    th, td {
+      text-align: left;
+      padding: 0.8rem 0.9rem;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    th {
+      background: var(--surface-2);
+      color: #cbd5e1;
+      font-weight: 600;
+    }
+    tr:hover td {
+      background: rgba(56, 189, 248, 0.04);
+    }
+    code {
+      background: #1e293b;
+      color: #7dd3fc;
+      padding: 0.15rem 0.4rem;
+      border-radius: 5px;
+      font-size: 0.86em;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1rem;
+    }
+    .pill {
+      display: inline-block;
+      padding: 0.2rem 0.6rem;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      margin-bottom: 0.4rem;
+    }
+    .pill-ok { background: rgba(20, 184, 166, 0.18); color: #5eead4; border: 1px solid rgba(20, 184, 166, 0.35); }
+    .pill-warn { background: rgba(245, 158, 11, 0.18); color: #fcd34d; border: 1px solid rgba(245, 158, 11, 0.35); }
+    .box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1rem 1.15rem;
+    }
+    .box h3 {
+      margin: 0.25rem 0 0.5rem;
+      font-size: 1rem;
+    }
+    ul {
+      margin: 0.35rem 0 0;
+      padding-left: 1.2rem;
+      color: var(--muted);
+    }
+    li { margin-bottom: 0.35rem; }
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.84rem;
+      margin-top: 2rem;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="eyebrow">Odysseus AI Platform &amp; Predictive MLOps Framework</div>
+      <h1>2. Arquitectura End-to-End — Telco Causal Pricing &amp; LTV</h1>
+      <p class="subtitle">
+        Conversión HTML5 interactiva de la arquitectura definida en <code>README.md</code>, enriquecida con el análisis técnico de los módulos reales en producción.
+      </p>
+    </header>
+
+    <section class="card">
+      <h2>Flujo End-to-End (NLP Privado → Feature Store → Inferencia Causal → Prescripción &amp; Serving)</h2>
+      <div class="mermaid-wrap">
+        <div class="mermaid">
+flowchart LR
+    A[Tickets de Soporte / Reseñas<br/>3,120 Registros] --> B[Odysseus Local NLP<br/>Ollama ABSA + ChromaDB + PII Scrub]
+    A --> B2[Benchmark NLP Clásico<br/>Scikit-learn TF-IDF + GroupKFold]
+    B --> C[Índice Causal PSI<br/>Decaimiento Exponencial τ=30d]
+    C --> D[(Feast Offline Store<br/>billing_panel + PSI Parquet)]
+    D -->|Point-in-Time Join| E[Inferencia Causal & Bayesiana<br/>PyMC / L-BFGS-B + DML-IV GroupKFold + Placebo]
+    D -->|Materialize| F[(Feast Online Store<br/>SQLite / Redis)]
+    E --> K[Kernel Unificado LTV<br/>retention_kernel.py]
+    K --> G[Optimizador SLSQP<br/>LTV por 12 Segmentos]
+    K --> J[Decision Artifact<br/>P05/P95 + Guardrails HITL]
+    E --> H[Artefacto Serializado<br/>bayesian_pricing_artifacts.joblib]
+    H --> I[FastAPI Serving & Drift<br/>/recommend-price · /decision/prescribe · /monitoring/drift]
+    J --> I
+    F -->|Online / Fallback| I
+    I --> L[Cockpit Ejecutivo<br/>Streamlit 3 Tabs + HTML5 5 Tabs]
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Escalabilidad Local → Producción</h2>
+      <p style="color: var(--muted); margin-top: 0;">
+        La capa de características usa <strong>Feast</strong> para eliminar el desfase entre entrenamiento y producción (<em>training-serving skew</em>) y garantizar uniones temporales exactas (<em>point-in-time joins</em>) sin fuga de datos:
+      </p>
+      <table>
+        <thead>
+          <tr>
+            <th>Componente</th>
+            <th>Entorno Local (Este Repo)</th>
+            <th>Producción en la Nube</th>
+            <th>Propósito</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>NLP Privado (PII-Safe)</strong></td>
+            <td>Odysseus / Ollama (<code>qwen2.5:7b</code>) + ChromaDB</td>
+            <td>vLLM / Cluster GPU privado</td>
+            <td>Extracción ABSA estructurada y similitud semántica sin salir de red interna.</td>
+          </tr>
+          <tr>
+            <td><strong>Almacén Offline</strong></td>
+            <td>Archivos <code>.parquet</code> locales</td>
+            <td>BigQuery / Snowflake / S3</td>
+            <td>Historial longitudinal para <em>point-in-time joins</em> sin <em>data leakage</em>.</td>
+          </tr>
+          <tr>
+            <td><strong>Almacén Online</strong></td>
+            <td>SQLite / Redis en Docker (<code>docker-compose.yml</code>)</td>
+            <td>Redis Memorystore / DynamoDB</td>
+            <td>Lectura de <em>PSI</em> en milisegundos durante renovaciones o atención al cliente.</td>
+          </tr>
+          <tr>
+            <td><strong>Motor de Inferencia</strong></td>
+            <td>FastAPI local (<code>:8000</code> / <code>:8006</code>)</td>
+            <td>Cloud Run / Kubernetes</td>
+            <td>Recomendación de precio óptimo, prescripción con guardrails y monitoreo PSI Drift.</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="card">
+      <h2>Análisis Crítico de la Arquitectura (Implementación Real vs. Diagrama)</h2>
+      <div class="grid-2">
+        <div class="box">
+          <span class="pill pill-ok">Fortalezas Verificadas en Código</span>
+          <h3>Alineación con Estándares Odysseus</h3>
+          <ul>
+            <li><strong>Zero Panel Leakage:</strong> <code>src/causal/dml_validation.py</code> utiliza <code>GroupKFold(groups=customer_id)</code>, outcome observado <code>retained</code> y Test Placebo de Permutación IV.</li>
+            <li><strong>Kernel Único DRY:</strong> <code>src/causal/retention_kernel.py</code> unifica la probabilidad de retención y LTV a 12 meses entre optimizador, artefacto prescriptivo y API.</li>
+            <li><strong>Artefacto Serializado + Drift:</strong> <code>src/serving/app.py</code> carga <code>models/bayesian_pricing_artifacts.joblib</code> y expone <code>GET /monitoring/drift</code> (PSI).</li>
+            <li><strong>Guardrails Prescriptivos:</strong> <code>TelcoIntelligentDecisionArtifact</code> evalúa bandas <code>[P05, P95]</code>, política <code>ACT_VIP_SAVE_15</code> y banderas <code>guardrail_violated</code> / <code>escalation_required</code>.</li>
+          </ul>
+        </div>
+        <div class="box">
+          <span class="pill pill-warn">Brechas Menores &amp; Evolución Recomendada</span>
+          <h3>Diferencias entre Diagrama y Runtime Actual</h3>
+          <ul>
+            <li><strong>Lectura Feast Online en FastAPI:</strong> El diagrama muestra <code>Feast Online Store → FastAPI (&lt; 10 ms)</code>, pero en <code>src/serving/app.py</code> la consulta de clientes sin texto aún lee de <code>CTX.panel_df</code> en memoria en lugar de invocar <code>FeatureStore.get_online_features()</code>.</li>
+            <li><strong>Representación en Diagrama:</strong> Conviene reflejar explícitamente en el README el módulo <code>TelcoIntelligentDecisionArtifact</code> (<code>/decision/prescribe</code>) y el monitoreo <code>/monitoring/drift</code> recién incorporados.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <strong>Lead Architect:</strong>
+      <a href="https://www.linkedin.com/in/guillen-concepcion-25266b127">Guillén Concepción</a> — Senior Data Scientist &amp; MLOps Engineer •
+      <a href="https://github.com/GuillenConcepcion">GitHub</a> •
+      <a href="mailto:guillenconcepcion@gmail.com">guillenconcepcion@gmail.com</a>
+    </footer>
+  </div>
+
+  <script>
+    mermaid.initialize({ startOnLoad: true, theme: "dark", securityLevel: "loose" });
+  </script>
+</body>
+</html>

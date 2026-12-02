@@ -1,0 +1,36 @@
+{
+  "engine": "bayesian_hierarchical_laplace",
+  "converged": false,
+  "global_hyperprior": {
+    "mu_beta_global": -1.2459,
+    "psi_modulation_gamma": -0.1158,
+    "competitor_cross_elasticity": 0.14,
+    "tenure_retention_slope": 0.1999
+  },
+  "segment_posteriors": {
+    "Familia_Convergente": {
+      "posterior_mean_elasticity": -1.3093,
+      "posterior_sd": 0.6172,
+      "ci_95_lower": -2.5191,
+      "ci_95_upper": -0.0995,
+      "baseline_intercept_alpha": 2.4046,
+      "base_reference_price_eur": 52.07
+    },
+    "PyME_Pro": {
+      "posterior_mean_elasticity": -1.0943,
+      "posterior_sd": 0.6908,
+      "ci_95_lower": -2.4484,
+      "ci_95_upper": 0.2597,
+      "baseline_intercept_alpha": 2.1793,
+      "base_reference_price_eur": 83.77
+    },
+    "Residencial_Basico": {
+      "posterior_mean_elasticity": -1.4304,
+      "posterior_sd": 0.7068,
+      "ci_95_lower": -2.8157,
+      "ci_95_upper": -0.045,
+      "baseline_intercept_alpha": 2.2152,
+      "base_reference_price_eur": 29.72
+    }
+  }
+}

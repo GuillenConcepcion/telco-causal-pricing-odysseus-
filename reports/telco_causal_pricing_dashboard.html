@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Odysseus Telco Causal Pricing &amp; LTV Optimization Cockpit</title>
+  <script src="https://cdn.plot.ly/plotly-2.32.0.min.js"></script>
+  <style>
+    :root {
+      --bg: #0b1120; --card: #111827; --border: #1e293b;
+      --text: #f8fafc; --muted: #94a3b8; --teal: #14b8a6;
+      --blue: #3b82f6; --purple: #8b5cf6; --amber: #f59e0b; --red: #ef4444; --green: #10b981;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: var(--bg); color: var(--text); padding: 24px; line-height: 1.5; }
+    .header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; padding: 20px 24px; background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%); border: 1px solid #312e81; border-radius: 14px; margin-bottom: 24px; }
+    .header h1 { font-size: 1.45rem; font-weight: 700; color: #fff; }
+    .header p { color: var(--muted); font-size: 0.9rem; margin-top: 4px; }
+    .badge { padding: 6px 12px; border-radius: 999px; font-size: 0.78rem; font-weight: 600; background: rgba(20, 184, 166, 0.15); border: 1px solid var(--teal); color: #5eead4; margin-left: 6px; }
+    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 16px; margin-bottom: 24px; }
+    .kpi-card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 18px; }
+    .kpi-label { font-size: 0.78rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
+    .kpi-value { font-size: 1.7rem; font-weight: 700; margin-top: 6px; color: #fff; }
+    .kpi-sub { font-size: 0.78rem; color: var(--teal); margin-top: 4px; }
+    .tabs { display: flex; gap: 10px; margin-bottom: 20px; border-bottom: 1px solid var(--border); padding-bottom: 12px; flex-wrap: wrap; }
+    .tab-btn { background: var(--card); color: var(--muted); border: 1px solid var(--border); padding: 10px 18px; border-radius: 8px; cursor: pointer; font-weight: 600; font-size: 0.88rem; }
+    .tab-btn.active { background: var(--teal); color: #042f2e; border-color: var(--teal); }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(420px, 1fr)); gap: 20px; margin-bottom: 20px; }
+    .panel-card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 20px; }
+    .panel-card h3 { font-size: 1.05rem; margin-bottom: 14px; color: #e2e8f0; border-bottom: 1px solid var(--border); padding-bottom: 8px; }
+    .form-group { margin-bottom: 14px; }
+    .form-group label { display: block; font-size: 0.84rem; color: var(--muted); margin-bottom: 6px; }
+    .form-control { width: 100%; padding: 10px 12px; background: #0f172a; border: 1px solid #334155; color: #fff; border-radius: 8px; font-size: 0.9rem; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.84rem; }
+    th, td { text-align: left; padding: 9px 12px; border-bottom: 1px solid var(--border); }
+    th { color: var(--muted); background: #0f172a; }
+    code { background: #0f172a; padding: 3px 6px; border-radius: 4px; color: #38bdf8; font-size: 0.8rem; }
+    .pill { display: inline-block; padding: 6px 14px; border-radius: 999px; font-weight: 700; font-size: 0.85rem; }
+    .pill-green { background: rgba(16, 185, 129, 0.2); color: #34d399; border: 1px solid #10b981; }
+    .pill-amber { background: rgba(245, 158, 11, 0.2); color: #fbbf24; border: 1px solid #f59e0b; }
+    .pill-red { background: rgba(239, 68, 68, 0.2); color: #f87171; border: 1px solid #ef4444; }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <div>
+      <h1>📡 Odysseus Telco Causal Pricing &amp; LTV Optimization Cockpit</h1>
+      <p>Lead Architect: <strong>Guillén Concepción</strong> (Senior Data Scientist &amp; MLOps Engineer) • Artifact: <code>bayesian_pricing_artifacts.joblib</code></p>
+    </div>
+    <div>
+      <span class="badge">Uplift LTV 12m: +20.81%</span>
+      <span class="badge">DML-IV F-stat: 11,485.0</span>
+      <span class="badge">Odysseus Local ABSA</span>
+    </div>
+  </div>
+
+  <div class="kpi-grid">
+    <div class="kpi-card">
+      <div class="kpi-label">LTV Portafolio Baseline (12m)</div>
+      <div class="kpi-value">$464,044</div>
+      <div class="kpi-sub">Cohorte: 1,200 suscriptores</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">LTV Portafolio Optimizado</div>
+      <div class="kpi-value">$560,594</div>
+      <div class="kpi-sub">+20.81% Ganancia Neta (+$96,549)</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Instrumento Exógeno (DML-IV)</div>
+      <div class="kpi-value">F = 11,485.0</div>
+      <div class="kpi-sub">ATE Causal: -0.0152 (F &gt; 10)</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Corpus Textual ABSA</div>
+      <div class="kpi-value">3,120 Tickets</div>
+      <div class="kpi-sub">27.44% mención precio • 5.96% portabilidad</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Artefacto Prescriptivo (HITL)</div>
+      <div class="kpi-value">+6.71% Neto</div>
+      <div class="kpi-sub">+30,872 € • 57 alertas guardrail</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Benchmark NLP (Sklearn vs ABSA)</div>
+      <div class="kpi-value">F1 = 1.00</div>
+      <div class="kpi-sub">Churn Texto AUC: 0.513 • Ridge ρ: 0.516</div>
+    </div>
+  </div>
+
+  <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:18px;">
+    <span class="badge">Python 3.13</span>
+    <span class="badge">PyMC / Hierarchical Bayes</span>
+    <span class="badge">DoubleML-IV + GroupKFold</span>
+    <span class="badge">SciPy SLSQP</span>
+    <span class="badge">Odysseus NLP (Ollama + ChromaDB)</span>
+    <span class="badge">Scikit-learn TF-IDF</span>
+    <span class="badge">Feast + Redis</span>
+    <span class="badge">FastAPI + Streamlit + Plotly.js</span>
+  </div>
+
+  <div class="tabs">
+    <button class="tab-btn active" onclick="switchTab('tab-sim', this)">🎯 1. Simulador Contrafactual &amp; PSI</button>
+    <button class="tab-btn" onclick="switchTab('tab-causal', this)">🧬 2. Curva Causal CATE vs. PSI</button>
+    <button class="tab-btn" onclick="switchTab('tab-opt', this)">💰 3. Optimización LTV &amp; Tornado</button>
+    <button class="tab-btn" onclick="switchTab('tab-txt', this)">📝 4. Análisis Textual ABSA</button>
+    <button class="tab-btn" onclick="switchTab('tab-nlp', this)">🧠 5. Benchmark NLP &amp; Decisiones</button>
+  </div>
+
+  <div id="tab-sim" class="tab-panel active">
+    <div class="grid-2">
+      <div class="panel-card">
+        <h3>🎛️ Simulador de Decisión Tarifaria en Tiempo Real</h3>
+        <div class="form-group">
+          <label>Plan de Telecomunicaciones</label>
+          <select id="sim-plan" class="form-control" onchange="runPricingSim()">
+            <option value='Convergent_Pro'>Convergent_Pro (Base: 90.13 €)</option><option value='Fiber_300'>Fiber_300 (Base: 49.77 €)</option><option value='Fiber_500'>Fiber_500 (Base: 65.25 €)</option><option value='Mobile_Basic'>Mobile_Basic (Base: 30.0 €)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Tarifa Propuesta (€): <strong id="p-lbl">54.00 €</strong></label>
+          <input type="range" id="sim-price" class="form-control" min="20" max="125" step="0.5" value="54" oninput="document.getElementById('p-lbl').innerText=this.value+' €'; runPricingSim();" />
+        </div>
+        <div class="form-group">
+          <label>Sensibilidad al Precio NLP (PSI_it): <strong id="psi-lbl">0.20</strong></label>
+          <input type="range" id="sim-psi" class="form-control" min="0.00" max="1.00" step="0.05" value="0.20" oninput="document.getElementById('psi-lbl').innerText=parseFloat(this.value).toFixed(2); runPricingSim();" />
+        </div>
+      </div>
+      <div class="panel-card">
+        <h3>📈 Predicción Causal de Retención y LTV a 12 Meses</h3>
+        <div id="sim-out"></div>
+        <div id="sim-gauge" style="height: 230px;"></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="tab-causal" class="tab-panel">
+    <div class="grid-2">
+      <div class="panel-card">
+        <h3>📉 Curva Heterogénea DML-IV: CATE vs. Índice PSI (IC 95%)</h3>
+        <div id="cate-chart" style="height: 340px;"></div>
+      </div>
+      <div class="panel-card">
+        <h3>🔬 Posteriors Bayesianos Jerárquicos por Plan</h3>
+        <table>
+          <thead><tr><th>Parámetro</th><th>Media Posterior</th><th>SD</th><th>IC 95% Inferior</th><th>IC 95% Superior</th></tr></thead>
+          <tbody>
+            <tr><td><code>beta[Convergent_Pro]</code></td><td>-0.05</td><td>0.6204</td><td>-1.2661</td><td>1.1661</td></tr><tr><td><code>beta[Fiber_300]</code></td><td>-0.1474</td><td>0.6096</td><td>-1.3423</td><td>1.0475</td></tr><tr><td><code>beta[Fiber_500]</code></td><td>-0.2603</td><td>0.6232</td><td>-1.4817</td><td>0.9611</td></tr><tr><td><code>beta[Mobile_Basic]</code></td><td>-0.2684</td><td>0.6343</td><td>-1.5117</td><td>0.9749</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="grid-2">
+      <div class="panel-card">
+        <h3>🌲 Forest Plot Bayesiano: Elasticidades β_s (HDI 95%)</h3>
+        <div id="forest-chart" style="height: 310px;"></div>
+      </div>
+      <div class="panel-card">
+        <h3>⚖️ Corrección de Endogeneidad: Naive vs. DML-IV &amp; Test Placebo</h3>
+        <div id="dml-bias-chart" style="height: 310px;"></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="tab-opt" class="tab-panel">
+    <div class="grid-2">
+      <div class="panel-card">
+        <h3>💰 LTV Baseline vs. LTV Optimizado (SLSQP)</h3>
+        <div id="opt-chart" style="height: 330px;"></div>
+      </div>
+      <div class="panel-card">
+        <h3>🌪️ Diagrama Tornado: Sensibilidad del LTV 12m (EUR)</h3>
+        <div id="tornado-chart" style="height: 330px;"></div>
+      </div>
+    </div>
+    <div class="panel-card">
+      <h3>⏳ Calibración de Decaimiento Exponencial τ (Half-Life Days vs. Spearman ρ)</h3>
+      <div id="tau-chart" style="height: 290px;"></div>
+    </div>
+  </div>
+
+  <div id="tab-txt" class="tab-panel">
+    <div class="grid-2">
+      <div class="panel-card">
+        <h3>📝 Desglose de Tópicos ABSA (3,120 Tickets)</h3>
+        <table>
+          <thead><tr><th>Tópico</th><th>Tickets</th><th>Mención Precio</th><th>Mediana PSI</th><th>Churn (%)</th></tr></thead>
+          <tbody>
+            <tr><td><code>billing_shock</code></td><td>447 (14.33%)</td><td>100.0%</td><td><strong>0.409</strong></td><td>12.98%</td></tr><tr><td><code>general_support</code></td><td>562 (18.01%)</td><td>0.0%</td><td><strong>0.169</strong></td><td>14.41%</td></tr><tr><td><code>network_quality</code></td><td>1702 (54.55%)</td><td>0.0%</td><td><strong>0.143</strong></td><td>13.69%</td></tr><tr><td><code>plan_downgrade</code></td><td>409 (13.11%)</td><td>100.0%</td><td><strong>0.513</strong></td><td>13.94%</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="panel-card">
+        <h3>📊 Churn Histórico por Tópico Textual</h3>
+        <div id="topic-chart" style="height: 300px;"></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="tab-nlp" class="tab-panel">
+    <div class="grid-2">
+      <div class="panel-card">
+        <h3>🧠 Benchmark NLP (Scikit-learn TF-IDF vs. Odysseus ABSA)</h3>
+        <div id="nlp-bench-chart" style="height: 320px;"></div>
+      </div>
+      <div class="panel-card">
+        <h3>🛡️ Artefacto de Decisiones Inteligentes (N = 1,200 Clientes)</h3>
+        <div id="dec-artifact-chart" style="height: 320px;"></div>
+      </div>
+    </div>
+    <div class="panel-card">
+      <h3>📐 Bandas de Incertidumbre Conformal / Bayesiana [P05, P95] en Ganancia Neta LTV (€)</h3>
+      <div id="risk-band-chart" style="height: 300px;"></div>
+    </div>
+  </div>
+
+  <script>
+    const BAYES_POST = {"Convergent_Pro": {"posterior_mean_elasticity": -0.05, "posterior_sd": 0.6204, "ci_95_lower": -1.2661, "ci_95_upper": 1.1661, "baseline_intercept_alpha": 2.5037, "base_reference_price_eur": 90.13}, "Fiber_300": {"posterior_mean_elasticity": -0.1474, "posterior_sd": 0.6096, "ci_95_lower": -1.3423, "ci_95_upper": 1.0475, "baseline_intercept_alpha": 2.9938, "base_reference_price_eur": 49.77}, "Fiber_500": {"posterior_mean_elasticity": -0.2603, "posterior_sd": 0.6232, "ci_95_lower": -1.4817, "ci_95_upper": 0.9611, "baseline_intercept_alpha": 2.9559, "base_reference_price_eur": 65.25}, "Mobile_Basic": {"posterior_mean_elasticity": -0.2684, "posterior_sd": 0.6343, "ci_95_lower": -1.5117, "ci_95_upper": 0.9749, "baseline_intercept_alpha": 3.944, "base_reference_price_eur": 30.0}};
+    const HYPER = {"mu_beta_global": -0.3122, "psi_modulation_gamma": 0.0952, "competitor_cross_elasticity": 0.0, "tenure_retention_slope": 0.3756};
+    const CATE_DATA = [{"psi_score":0.0,"cate_retention_per_log_price":-0.0177,"ci_95_low":-0.0852,"ci_95_high":0.0499},{"psi_score":0.1,"cate_retention_per_log_price":-0.0162,"ci_95_low":-0.0816,"ci_95_high":0.0491},{"psi_score":0.2,"cate_retention_per_log_price":-0.0148,"ci_95_low":-0.0793,"ci_95_high":0.0498},{"psi_score":0.3,"cate_retention_per_log_price":-0.0133,"ci_95_low":-0.0801,"ci_95_high":0.0535},{"psi_score":0.4,"cate_retention_per_log_price":-0.0119,"ci_95_low":-0.0809,"ci_95_high":0.0572},{"psi_score":0.5,"cate_retention_per_log_price":-0.0104,"ci_95_low":-0.0817,"ci_95_high":0.0608},{"psi_score":0.6,"cate_retention_per_log_price":-0.009,"ci_95_low":-0.0825,"ci_95_high":0.0645},{"psi_score":0.7,"cate_retention_per_log_price":-0.0075,"ci_95_low":-0.0833,"ci_95_high":0.0682},{"psi_score":0.8,"cate_retention_per_log_price":-0.0061,"ci_95_low":-0.0841,"ci_95_high":0.0719},{"psi_score":0.9,"cate_retention_per_log_price":-0.0047,"ci_95_low":-0.0849,"ci_95_high":0.0756},{"psi_score":1.0,"cate_retention_per_log_price":-0.0032,"ci_95_low":-0.0857,"ci_95_high":0.0792}];
+    const DIAG_DATA = [{"parameter":"beta[Convergent_Pro]","posterior_mean_elasticity":-0.05,"posterior_sd":0.6204,"ci_95_lower":-1.2661,"ci_95_upper":1.1661,"baseline_intercept_alpha":2.5037,"base_reference_price_eur":90.13},{"parameter":"beta[Fiber_300]","posterior_mean_elasticity":-0.1474,"posterior_sd":0.6096,"ci_95_lower":-1.3423,"ci_95_upper":1.0475,"baseline_intercept_alpha":2.9938,"base_reference_price_eur":49.77},{"parameter":"beta[Fiber_500]","posterior_mean_elasticity":-0.2603,"posterior_sd":0.6232,"ci_95_lower":-1.4817,"ci_95_upper":0.9611,"baseline_intercept_alpha":2.9559,"base_reference_price_eur":65.25},{"parameter":"beta[Mobile_Basic]","posterior_mean_elasticity":-0.2684,"posterior_sd":0.6343,"ci_95_lower":-1.5117,"ci_95_upper":0.9749,"baseline_intercept_alpha":3.944,"base_reference_price_eur":30.0}];
+    const DML_SUMMARY = {"estimator": "Cross-Fitted DML-IV (Chernozhukov et al., 2018)", "cv_scheme": "GroupKFold(5, groups=customer_id)", "outcome_type": "observed_binary_retained", "instrument_variable": "wholesale_spectrum_cost_idx", "first_stage_f_statistic": 11484.99, "weak_instrument_test_passed": true, "placebo_permutation_test": {"placebo_first_stage_f_statistic": 0.47, "placebo_test_passed": true}, "ate_naive_without_iv": 0.0336, "ate_dml_iv_causal": -0.0152, "endogeneity_bias_corrected": 0.0488, "cate_by_segment": {"Convergent_Pro": {"cate_dml_iv_retention_slope": 0.0639, "standard_error": 0.1107, "ci_95_lower": -0.1531, "ci_95_upper": 0.281, "true_mean_elasticity_reference": -1.2}, "Fiber_300": {"cate_dml_iv_retention_slope": -0.0405, "standard_error": 0.0555, "ci_95_lower": -0.1492, "ci_95_upper": 0.0682, "true_mean_elasticity_reference": -1.2}, "Fiber_500": {"cate_dml_iv_retention_slope": -0.0035, "standard_error": 0.0828, "ci_95_lower": -0.1659, "ci_95_upper": 0.1588, "true_mean_elasticity_reference": -1.2}, "Mobile_Basic": {"cate_dml_iv_retention_slope": -0.0321, "standard_error": 0.0395, "ci_95_lower": -0.1095, "ci_95_upper": 0.0453, "true_mean_elasticity_reference": -1.2}}, "cate_vs_psi_curve": [{"psi_score": 0.0, "cate_retention_per_log_price": -0.0177, "ci_95_low": -0.0852, "ci_95_high": 0.0499}, {"psi_score": 0.1, "cate_retention_per_log_price": -0.0162, "ci_95_low": -0.0816, "ci_95_high": 0.0491}, {"psi_score": 0.2, "cate_retention_per_log_price": -0.0148, "ci_95_low": -0.0793, "ci_95_high": 0.0498}, {"psi_score": 0.3, "cate_retention_per_log_price": -0.0133, "ci_95_low": -0.0801, "ci_95_high": 0.0535}, {"psi_score": 0.4, "cate_retention_per_log_price": -0.0119, "ci_95_low": -0.0809, "ci_95_high": 0.0572}, {"psi_score": 0.5, "cate_retention_per_log_price": -0.0104, "ci_95_low": -0.0817, "ci_95_high": 0.0608}, {"psi_score": 0.6, "cate_retention_per_log_price": -0.009, "ci_95_low": -0.0825, "ci_95_high": 0.0645}, {"psi_score": 0.7, "cate_retention_per_log_price": -0.0075, "ci_95_low": -0.0833, "ci_95_high": 0.0682}, {"psi_score": 0.8, "cate_retention_per_log_price": -0.0061, "ci_95_low": -0.0841, "ci_95_high": 0.0719}, {"psi_score": 0.9, "cate_retention_per_log_price": -0.0047, "ci_95_low": -0.0849, "ci_95_high": 0.0756}, {"psi_score": 1.0, "cate_retention_per_log_price": -0.0032, "ci_95_low": -0.0857, "ci_95_high": 0.0792}]};
+    const TAU_DATA = [{"half_life_days_tau": 7.0, "psi_median": 0.2536, "psi_iqr": 0.252, "spearman_vs_latent": 0.3183}, {"half_life_days_tau": 15.0, "psi_median": 0.2537, "psi_iqr": 0.2528, "spearman_vs_latent": 0.3175}, {"half_life_days_tau": 30.0, "psi_median": 0.2537, "psi_iqr": 0.2531, "spearman_vs_latent": 0.316}, {"half_life_days_tau": 60.0, "psi_median": 0.2538, "psi_iqr": 0.2532, "spearman_vs_latent": 0.3149}, {"half_life_days_tau": 90.0, "psi_median": 0.2538, "psi_iqr": 0.2533, "spearman_vs_latent": 0.3148}];
+    const TIER_RISK = [{"sensitivity_tier":"Cr\u00edtico","mean_gain":-5.69,"mean_p05":-9.97,"mean_p95":-1.72,"customers":56},{"sensitivity_tier":"Inel\u00e1stico","mean_gain":29.36,"mean_p05":24.86,"mean_p95":33.5,"customers":945},{"sensitivity_tier":"Moderado","mean_gain":17.32,"mean_p05":11.45,"mean_p95":22.72,"customers":199}];
+    const OPT_DATA = [{"segment_label":"Convergent_Pro | Inelastico","plan_segment":"Convergent_Pro","psi_band":"Inelastico","n_customers":124,"current_price":91.0,"optimal_price":104.64,"baseline_churn":0.0345,"optimal_churn":0.0347,"baseline_ltv":625.49,"optimal_ltv":755.72,"ltv_uplift_pct":20.82},{"segment_label":"Convergent_Pro | Moderado","plan_segment":"Convergent_Pro","psi_band":"Moderado","n_customers":51,"current_price":89.79,"optimal_price":103.26,"baseline_churn":0.0418,"optimal_churn":0.0421,"baseline_ltv":586.27,"optimal_ltv":708.81,"ltv_uplift_pct":20.9},{"segment_label":"Convergent_Pro | Critico","plan_segment":"Convergent_Pro","psi_band":"Critico","n_customers":7,"current_price":91.85,"optimal_price":105.63,"baseline_churn":0.0479,"optimal_churn":0.0482,"baseline_ltv":582.57,"optimal_ltv":703.03,"ltv_uplift_pct":20.68},{"segment_label":"Fiber_300 | Inelastico","plan_segment":"Fiber_300","psi_band":"Inelastico","n_customers":288,"current_price":49.32,"optimal_price":56.72,"baseline_churn":0.0206,"optimal_churn":0.021,"baseline_ltv":360.74,"optimal_ltv":437.33,"ltv_uplift_pct":21.23},{"segment_label":"Fiber_300 | Moderado","plan_segment":"Fiber_300","psi_band":"Moderado","n_customers":95,"current_price":49.55,"optimal_price":56.99,"baseline_churn":0.0258,"optimal_churn":0.0263,"baseline_ltv":351.24,"optimal_ltv":425.41,"ltv_uplift_pct":21.12},{"segment_label":"Fiber_300 | Critico","plan_segment":"Fiber_300","psi_band":"Critico","n_customers":22,"current_price":49.71,"optimal_price":57.17,"baseline_churn":0.027,"optimal_churn":0.0275,"baseline_ltv":350.27,"optimal_ltv":424.01,"ltv_uplift_pct":21.05},{"segment_label":"Fiber_500 | Inelastico","plan_segment":"Fiber_500","psi_band":"Inelastico","n_customers":169,"current_price":65.44,"optimal_price":75.25,"baseline_churn":0.0228,"optimal_churn":0.0236,"baseline_ltv":491.41,"optimal_ltv":590.04,"ltv_uplift_pct":20.07},{"segment_label":"Fiber_500 | Moderado","plan_segment":"Fiber_500","psi_band":"Moderado","n_customers":69,"current_price":64.62,"optimal_price":74.31,"baseline_churn":0.0258,"optimal_churn":0.0267,"baseline_ltv":473.92,"optimal_ltv":569.05,"ltv_uplift_pct":20.07},{"segment_label":"Fiber_500 | Critico","plan_segment":"Fiber_500","psi_band":"Critico","n_customers":11,"current_price":65.62,"optimal_price":75.47,"baseline_churn":0.0297,"optimal_churn":0.0308,"baseline_ltv":472.41,"optimal_ltv":566.17,"ltv_uplift_pct":19.85},{"segment_label":"Mobile_Basic | Inelastico","plan_segment":"Mobile_Basic","psi_band":"Inelastico","n_customers":255,"current_price":29.93,"optimal_price":34.42,"baseline_churn":0.0082,"optimal_churn":0.0085,"baseline_ltv":238.16,"optimal_ltv":288.65,"ltv_uplift_pct":21.2},{"segment_label":"Mobile_Basic | Moderado","plan_segment":"Mobile_Basic","psi_band":"Moderado","n_customers":93,"current_price":30.1,"optimal_price":34.61,"baseline_churn":0.0105,"optimal_churn":0.0109,"baseline_ltv":236.47,"optimal_ltv":286.31,"ltv_uplift_pct":21.08},{"segment_label":"Mobile_Basic | Critico","plan_segment":"Mobile_Basic","psi_band":"Critico","n_customers":16,"current_price":30.7,"optimal_price":35.3,"baseline_churn":0.0113,"optimal_churn":0.0118,"baseline_ltv":241.94,"optimal_ltv":292.44,"ltv_uplift_pct":20.87}];
+    const TORNADO_DATA = [{"factor": "Precio Competencia (+/-15%)", "downside_eur": 12.84, "upside_eur": -12.49}, {"factor": "Sensibilidad NLP (PSI 0.15 vs 0.85)", "downside_eur": -22.53, "upside_eur": 14.24}, {"factor": "Antig\u00fcedad Cliente (Tenure +/-50%)", "downside_eur": -32.76, "upside_eur": 24.92}, {"factor": "Costo Marginal (MC +/-20%)", "downside_eur": -29.78, "upside_eur": 29.77}];
+    const TOPIC_DATA = [{"primary_topic": "billing_shock", "ticket_count": 447, "share_pct": 14.33, "mentions_price_pct": 100.0, "competitor_threat_pct": 0.0, "sentiment_median": -0.13, "psi_median": 0.409, "customer_churn_rate_pct": 12.98}, {"primary_topic": "general_support", "ticket_count": 562, "share_pct": 18.01, "mentions_price_pct": 0.0, "competitor_threat_pct": 0.0, "sentiment_median": 0.0, "psi_median": 0.169, "customer_churn_rate_pct": 14.41}, {"primary_topic": "network_quality", "ticket_count": 1702, "share_pct": 54.55, "mentions_price_pct": 0.0, "competitor_threat_pct": 0.0, "sentiment_median": 0.0, "psi_median": 0.143, "customer_churn_rate_pct": 13.69}, {"primary_topic": "plan_downgrade", "ticket_count": 409, "share_pct": 13.11, "mentions_price_pct": 100.0, "competitor_threat_pct": 45.48, "sentiment_median": 0.1, "psi_median": 0.513, "customer_churn_rate_pct": 13.94}];
+    const NLP_BENCH = {"dataset": "raw_support_tickets.csv", "total_tickets": 3120, "unique_customers": 1111, "cv_scheme": "GroupKFold(5, groups=customer_id)", "sklearn_topic_classifier": {"model": "TfidfVectorizer(1,2) + LogisticRegression", "oof_accuracy": 1.0, "oof_macro_f1": 1.0, "top_ngrams_by_topic": {"billing_shock": ["there any", "there", "my current", "loyalty", "plan feels"], "general_support": ["upcoming", "upcoming trip", "trip", "roaming for", "roaming"], "network_quality": ["en", "port", "need", "need help", "my home"], "plan_downgrade": ["m\u00e1s", "to", "plan", "revisar", "un plan"]}}, "sklearn_churn_from_text_only": {"model": "TfidfVectorizer(1,2) + LogisticRegression(balanced)", "oof_roc_auc": 0.5129, "insight": "Texto aislado sin elasticidad causal ni tarifa tiene poder limitado sobre churn."}, "psi_estimation_comparison": {"sklearn_tfidf_ridge": {"spearman_rho_vs_latent": 0.5157, "mae": 0.1001}, "odysseus_absa_semantic": {"spearman_rho_vs_latent": 0.3765, "mae": 0.2179}}};
+    const DEC_AGG = [{"recommended_action_id":"ACT_INFLATION_INDEX_PLUS_6","customers":1057,"net_gain":32515.1,"avg_churn":1.98},{"recommended_action_id":"ACT_RETENTION_DISCOUNT_10","customers":10,"net_gain":-512.08,"avg_churn":4.29},{"recommended_action_id":"ACT_STATUS_QUO","customers":67,"net_gain":0.0,"avg_churn":2.94},{"recommended_action_id":"ACT_VALUE_BONUS_5G","customers":49,"net_gain":83.16,"avg_churn":4.94},{"recommended_action_id":"ACT_VIP_SAVE_15","customers":17,"net_gain":-1213.76,"avg_churn":5.67}];
+
+    function switchTab(id, btn) {
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+      btn.classList.add('active');
+      window.dispatchEvent(new Event('resize'));
+    }
+
+    function runPricingSim() {
+      const plan = document.getElementById('sim-plan').value;
+      const p = parseFloat(document.getElementById('sim-price').value);
+      const psi = parseFloat(document.getElementById('sim-psi').value);
+      const post = BAYES_POST[plan];
+      const baseP = post.base_reference_price_eur;
+      const mc = baseP * 0.30;
+
+      const effBeta = post.posterior_mean_elasticity * (1.0 + HYPER.psi_modulation_gamma * (psi - 0.42));
+      const logP = Math.log(p / baseP);
+      const logit = post.baseline_intercept_alpha + effBeta * logP + HYPER.tenure_retention_slope * 2.0 - 0.65 * psi;
+      const retain = 1.0 / (1.0 + Math.exp(-Math.max(-15, Math.min(15, logit))));
+      const churnPct = (1.0 - retain) * 100.0;
+      let activeM = 0;
+      for (let m = 1; m <= 12; m++) activeM += Math.pow(retain, m);
+      const ltv12 = (p - mc) * activeM;
+
+      let pillClass = 'pill-green', tier = 'Inelástico — Apto para ajuste completo (+4% a +6%)';
+      if (psi >= 0.60) { pillClass = 'pill-red'; tier = 'Crítico — Activar oferta de retención (-10% fidelidad)'; }
+      else if (psi >= 0.35) { pillClass = 'pill-amber'; tier = 'Moderado — Ajuste parcial controlado'; }
+
+      document.getElementById('sim-out').innerHTML = `
+        <span class="pill ${pillClass}">${tier}</span>
+        <div style="margin-top:12px; font-size:0.88rem;">
+          <strong>Elasticidad Estimada:</strong> <code>${effBeta.toFixed(3)}</code> •
+          <strong>Churn Mensual:</strong> <code>${churnPct.toFixed(2)}%</code> •
+          <strong>LTV 12m Esperado:</strong> <code>${ltv12.toFixed(2)} €</code>
+        </div>`;
+
+      Plotly.newPlot('sim-gauge', [{
+        type: 'indicator', mode: 'gauge+number', value: +churnPct.toFixed(2),
+        number: { suffix: '%', font: { color: '#fff', size: 32 } },
+        title: { text: 'Probabilidad Mensual de Churn (%)', font: { color: '#94a3b8', size: 13 } },
+        gauge: {
+          axis: { range: [0, 12], tickcolor: '#94a3b8' },
+          bar: { color: churnPct >= 4.5 ? '#ef4444' : (churnPct >= 2.5 ? '#f59e0b' : '#10b981') },
+          bgcolor: '#0f172a'
+        }
+      }], { margin: { t: 35, b: 10, l: 25, r: 25 }, paper_bgcolor: 'rgba(0,0,0,0)', font: { color: '#fff' } }, { displayModeBar: false });
+    }
+
+    function renderAllCharts() {
+      Plotly.newPlot('cate-chart', [
+        { x: CATE_DATA.map(r => r.psi_score), y: CATE_DATA.map(r => r.cate_retention_per_log_price), mode: 'lines+markers', name: 'CATE DML-IV', line: { color: '#3b82f6', width: 3 } },
+        { x: CATE_DATA.map(r => r.psi_score), y: CATE_DATA.map(r => r.ci_95_high), mode: 'lines', line: { width: 0 }, showlegend: false },
+        { x: CATE_DATA.map(r => r.psi_score), y: CATE_DATA.map(r => r.ci_95_low), mode: 'lines', fill: 'tonexty', fillcolor: 'rgba(59,130,246,0.2)', line: { width: 0 }, name: 'IC 95%' }
+      ], { margin: { t: 20, b: 45, l: 55, r: 20 }, paper_bgcolor: 'rgba(0,0,0,0)', plot_bgcolor: 'rgba(0,0,0,0)', xaxis: { title: 'PSI Score', color: '#f8fafc', gridcolor: '#1e293b' }, yaxis: { title: 'CATE Retención', color: '#f8fafc', gridcolor: '#1e293b' } }, { displayModeBar: false });
+
+      Plotly.newPlot('opt-chart', [
+        { type: 'bar', name: 'LTV Baseline (€)', x: OPT_DATA.map(r => r.segment_label), y: OPT_DATA.map(r => r.baseline_ltv), marker: { color: '#64748b' } },
+        { type: 'bar', name: 'LTV Optimizado (€)', x: OPT_DATA.map(r => r.segment_label), y: OPT_DATA.map(r => r.optimal_ltv), marker: { color: '#14b8a6' } }
+      ], { barmode: 'group', margin: { t: 20, b: 110, l: 50, r: 20 }, paper_bgcolor: 'rgba(0,0,0,0)', plot_bgcolor: 'rgba(0,0,0,0)', xaxis: { color: '#f8fafc', tickangle: -30 }, yaxis: { color: '#f8fafc', gridcolor: '#1e293b' } }, { displayModeBar: false });
+
+      Plotly.newPlot('tornado-chart', [
+        { type: 'bar', orientation: 'h', name: 'Impacto Negativo', y: TORNADO_DATA.map(t => t.factor), x: TORNADO_DATA.map(t => Math.min(t.downside_eur, t.upside_eur)), marker: { color: '#ef4444' } },
+        { type: 'bar', orientation: 'h', name: 'Impacto Positivo', y: TORNADO_DATA.map(t => t.factor), x: TORNADO_DATA.map(t => Math.max(t.downside_eur, t.upside_eur)), marker: { color: '#10b981' } }
+      ], { barmode: 'overlay', margin: { t: 20, b: 45, l: 210, r: 20 }, paper_bgcolor: 'rgba(0,0,0,0)', plot_bgcolor: 'rgba(0,0,0,0)', xaxis: { title: 'Δ LTV 12m (€)', color: '#f8fafc', gridcolor: '#1e293b' }, yaxis: { color: '#f8fafc' } }, { displayModeBar: false });
+
+      Plotly.newPlot('topic-chart', [{
+        type: 'bar', x: TOPIC_DATA.map(t => t.primary_topic), y: TOPIC_DATA.map(t => t.customer_churn_rate_pct),
+        marker: { color: ['#14b8a6', '#8b5cf6', '#f59e0b', '#ef4444'] }
+      }], { margin: { t: 20, b: 50, l: 50, r: 20 }, paper_bgcolor: 'rgba(0,0,0,0)', plot_bgcolor: 'rgba(0,0,0,0)', xaxis: { color: '#f8fafc' }, yaxis: { title: 'Churn Histórico (%)', color: '#f8fafc', gridcolor: '#1e293b' } }, { displayModeBar: false });
+
+      Plotly.newPlot('nlp-bench-chart', [{
+        type: 'bar',
+        x: ['Sklearn Macro-F1', 'Sklearn Churn AUC (Texto)', 'Sklearn Ridge ρ (PSI)', 'Odysseus ABSA ρ (PSI)'],
+        y: [
+          NLP_BENCH.sklearn_topic_classifier.oof_macro_f1,
+          NLP_BENCH.sklearn_churn_from_text_only.oof_roc_auc,
+          NLP_BENCH.psi_estimation_comparison.sklearn_tfidf_ridge.spearman_rho_vs_latent,
+          NLP_BENCH.psi_estimation_comparison.odysseus_absa_semantic.spearman_rho_vs_latent
+        ],
+        marker: { color: ['#3b82f6', '#ef4444', '#8b5cf6', '#14b8a6'] }
+      }], { margin: { t: 20, b: 85, l: 50, r: 20 }, paper_bgcolor: 'rgba(0,0,0,0)', plot_bgcolor: 'rgba(0,0,0,0)', xaxis: { color: '#f8fafc', tickangle: -15 }, yaxis: { title: 'Score / ρ', range: [0, 1.15], color: '#f8fafc', gridcolor: '#1e293b' } }, { displayModeBar: false });
+
+      Plotly.newPlot('dec-artifact-chart', [{
+        type: 'bar',
+        x: DEC_AGG.map(d => d.recommended_action_id),
+        y: DEC_AGG.map(d => d.customers),
+        text: DEC_AGG.map(d => d.net_gain >= 0 ? '+' + d.net_gain.toFixed(0) + ' €' : d.net_gain.toFixed(0) + ' €'),
+        textposition: 'outside',
+        marker: { color: DEC_AGG.map(d => d.net_gain >= 0 ? '#10b981' : '#f59e0b') }
+      }], { margin: { t: 25, b: 95, l: 50, r: 20 }, paper_bgcolor: 'rgba(0,0,0,0)', plot_bgcolor: 'rgba(0,0,0,0)', xaxis: { color: '#f8fafc', tickangle: -20 }, yaxis: { title: 'Clientes Prescritos', color: '#f8fafc', gridcolor: '#1e293b' } }, { displayModeBar: false });
+
+      Plotly.newPlot('forest-chart', [{
+        type: 'scatter',
+        mode: 'markers',
+        x: DIAG_DATA.map(d => d.posterior_mean_elasticity),
+        y: DIAG_DATA.map(d => d.parameter),
+        error_x: {
+          type: 'data',
+          symmetric: false,
+          array: DIAG_DATA.map(d => d.ci_95_upper - d.posterior_mean_elasticity),
+          arrayminus: DIAG_DATA.map(d => d.posterior_mean_elasticity - d.ci_95_lower),
+          color: '#38bdf8'
+        },
+        marker: { color: '#14b8a6', size: 10 }
+      }], {
+        shapes: [{ type: 'line', x0: HYPER.mu_beta_global, x1: HYPER.mu_beta_global, y0: -0.5, y1: DIAG_DATA.length - 0.5, line: { color: '#f59e0b', dash: 'dash', width: 1.5 } }],
+        margin: { t: 20, b: 45, l: 150, r: 20 }, paper_bgcolor: 'rgba(0,0,0,0)', plot_bgcolor: 'rgba(0,0,0,0)',
+        xaxis: { title: 'Elasticidad Posterior β_s (Línea = μ_β Global)', color: '#f8fafc', gridcolor: '#1e293b' },
+        yaxis: { color: '#f8fafc' }
+      }, { displayModeBar: false });
+
+      const placeboF = (DML_SUMMARY.placebo_permutation_test || {}).placebo_first_stage_f_statistic || 0;
+      Plotly.newPlot('dml-bias-chart', [
+        {
+          type: 'bar', name: 'ATE Estimado',
+          x: ['Naive DML (Sin IV)', 'Orthogonal DML-IV'],
+          y: [DML_SUMMARY.ate_naive_without_iv, DML_SUMMARY.ate_dml_iv_causal],
+          marker: { color: ['#ef4444', '#14b8a6'] }
+        },
+        {
+          type: 'bar', name: 'F-stat (x1e-3)',
+          x: ['First-Stage F (IV Real)', 'Placebo IV F'],
+          y: [DML_SUMMARY.first_stage_f_statistic / 1000.0, placeboF / 1000.0],
+          marker: { color: ['#3b82f6', '#64748b'] }
+        }
+      ], { margin: { t: 20, b: 55, l: 55, r: 20 }, paper_bgcolor: 'rgba(0,0,0,0)', plot_bgcolor: 'rgba(0,0,0,0)', xaxis: { color: '#f8fafc' }, yaxis: { title: 'Magnitud / F (miles)', color: '#f8fafc', gridcolor: '#1e293b' }, legend: { font: { color: '#f8fafc' } } }, { displayModeBar: false });
+
+      if (TAU_DATA.length > 0) {
+        Plotly.newPlot('tau-chart', [{
+          type: 'scatter', mode: 'lines+markers',
+          x: TAU_DATA.map(t => t.half_life_days_tau),
+          y: TAU_DATA.map(t => t.spearman_vs_latent),
+          line: { color: '#8b5cf6', width: 3 }, marker: { size: 8, color: '#14b8a6' }
+        }], { margin: { t: 20, b: 45, l: 60, r: 20 }, paper_bgcolor: 'rgba(0,0,0,0)', plot_bgcolor: 'rgba(0,0,0,0)', xaxis: { title: 'Vida Media τ (Días)', color: '#f8fafc', gridcolor: '#1e293b' }, yaxis: { title: 'Correlación Spearman ρ', color: '#f8fafc', gridcolor: '#1e293b' } }, { displayModeBar: false });
+      }
+
+      Plotly.newPlot('risk-band-chart', [{
+        type: 'bar',
+        x: TIER_RISK.map(r => r.sensitivity_tier + ' (n=' + r.customers + ')'),
+        y: TIER_RISK.map(r => r.mean_gain),
+        error_y: {
+          type: 'data',
+          symmetric: false,
+          array: TIER_RISK.map(r => Math.max(0, r.mean_p95 - r.mean_gain)),
+          arrayminus: TIER_RISK.map(r => Math.max(0, r.mean_gain - r.mean_p05)),
+          color: '#f8fafc'
+        },
+        marker: { color: ['#f59e0b', '#10b981', '#3b82f6'] }
+      }], { margin: { t: 20, b: 50, l: 55, r: 20 }, paper_bgcolor: 'rgba(0,0,0,0)', plot_bgcolor: 'rgba(0,0,0,0)', xaxis: { color: '#f8fafc' }, yaxis: { title: 'Ganancia Media LTV (€) [P05, P95]', color: '#f8fafc', gridcolor: '#1e293b' } }, { displayModeBar: false });
+    }
+
+    runPricingSim();
+    renderAllCharts();
+  </script>
+</body>
+</html>

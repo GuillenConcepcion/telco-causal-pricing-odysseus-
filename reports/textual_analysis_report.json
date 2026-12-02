@@ -1,0 +1,115 @@
+{
+  "corpus_overview": {
+    "total_tickets": 3120,
+    "unique_customers_with_tickets": 1111,
+    "word_count_median": 12.0,
+    "word_count_iqr": 5.0,
+    "global_mentions_price_pct": 27.44,
+    "global_competitor_threat_pct": 5.96
+  },
+  "topic_breakdown": [
+    {
+      "primary_topic": "billing_shock",
+      "ticket_count": 447,
+      "share_pct": 14.33,
+      "mentions_price_pct": 100.0,
+      "competitor_threat_pct": 0.0,
+      "sentiment_median": -0.13,
+      "psi_median": 0.409,
+      "customer_churn_rate_pct": 12.98
+    },
+    {
+      "primary_topic": "general_support",
+      "ticket_count": 562,
+      "share_pct": 18.01,
+      "mentions_price_pct": 0.0,
+      "competitor_threat_pct": 0.0,
+      "sentiment_median": 0.0,
+      "psi_median": 0.169,
+      "customer_churn_rate_pct": 14.41
+    },
+    {
+      "primary_topic": "network_quality",
+      "ticket_count": 1702,
+      "share_pct": 54.55,
+      "mentions_price_pct": 0.0,
+      "competitor_threat_pct": 0.0,
+      "sentiment_median": 0.0,
+      "psi_median": 0.143,
+      "customer_churn_rate_pct": 13.69
+    },
+    {
+      "primary_topic": "plan_downgrade",
+      "ticket_count": 409,
+      "share_pct": 13.11,
+      "mentions_price_pct": 100.0,
+      "competitor_threat_pct": 45.48,
+      "sentiment_median": 0.1,
+      "psi_median": 0.513,
+      "customer_churn_rate_pct": 13.94
+    }
+  ],
+  "top_churn_discriminant_ngrams": [
+    {
+      "ngram": "upcoming trip",
+      "tfidf_churn": 0.0754,
+      "tfidf_retained": 0.0576,
+      "discriminant_lift": 0.0178
+    },
+    {
+      "ngram": "upcoming",
+      "tfidf_churn": 0.0754,
+      "tfidf_retained": 0.0576,
+      "discriminant_lift": 0.0178
+    },
+    {
+      "ngram": "trip",
+      "tfidf_churn": 0.0754,
+      "tfidf_retained": 0.0576,
+      "discriminant_lift": 0.0178
+    },
+    {
+      "ngram": "roaming",
+      "tfidf_churn": 0.0754,
+      "tfidf_retained": 0.0576,
+      "discriminant_lift": 0.0178
+    },
+    {
+      "ngram": "roaming upcoming",
+      "tfidf_churn": 0.0754,
+      "tfidf_retained": 0.0576,
+      "discriminant_lift": 0.0178
+    },
+    {
+      "ngram": "international roaming",
+      "tfidf_churn": 0.0754,
+      "tfidf_retained": 0.0576,
+      "discriminant_lift": 0.0178
+    },
+    {
+      "ngram": "activate",
+      "tfidf_churn": 0.0754,
+      "tfidf_retained": 0.0576,
+      "discriminant_lift": 0.0178
+    },
+    {
+      "ngram": "activate international",
+      "tfidf_churn": 0.0754,
+      "tfidf_retained": 0.0576,
+      "discriminant_lift": 0.0178
+    },
+    {
+      "ngram": "international",
+      "tfidf_churn": 0.0754,
+      "tfidf_retained": 0.0576,
+      "discriminant_lift": 0.0178
+    },
+    {
+      "ngram": "servicio internet",
+      "tfidf_churn": 0.0604,
+      "tfidf_retained": 0.0523,
+      "discriminant_lift": 0.0081
+    }
+  ],
+  "figure_path": "D:\\LabD\\Proyecto Odysseus\\experiments\\telco-causal-pricing-odysseus\\reports\\figures\\05_textual_corpus_absa_analysis.png"
+}

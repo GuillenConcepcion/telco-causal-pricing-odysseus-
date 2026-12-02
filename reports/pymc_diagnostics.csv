@@ -1,0 +1,5 @@
+parameter,posterior_mean_elasticity,posterior_sd,ci_95_lower,ci_95_upper,baseline_intercept_alpha,base_reference_price_eur
+beta[Convergent_Pro],-0.05,0.6204,-1.2661,1.1661,2.5037,90.13
+beta[Fiber_300],-0.1474,0.6096,-1.3423,1.0475,2.9938,49.77
+beta[Fiber_500],-0.2603,0.6232,-1.4817,0.9611,2.9559,65.25
+beta[Mobile_Basic],-0.2684,0.6343,-1.5117,0.9749,3.944,30.0

@@ -1,0 +1,108 @@
+{
+  "bayesian_elasticity": {
+    "engine": "bayesian_hierarchical_laplace",
+    "converged": true,
+    "global_hyperprior": {
+      "mu_beta_global": -0.9815,
+      "psi_modulation_gamma": 0.2029,
+      "competitor_cross_elasticity": 0.0168,
+      "tenure_retention_slope": 0.3221
+    },
+    "segment_posteriors": {
+      "Familia_Convergente": {
+        "posterior_mean_elasticity": -0.9386,
+        "posterior_sd": 0.6444,
+        "ci_95_lower": -2.2016,
+        "ci_95_upper": 0.3244,
+        "baseline_intercept_alpha": 2.0119,
+        "base_reference_price_eur": 51.53
+      },
+      "PyME_Pro": {
+        "posterior_mean_elasticity": -0.9876,
+        "posterior_sd": 0.6455,
+        "ci_95_lower": -2.2529,
+        "ci_95_upper": 0.2776,
+        "baseline_intercept_alpha": 2.1245,
+        "base_reference_price_eur": 82.97
+      },
+      "Residencial_Basico": {
+        "posterior_mean_elasticity": -0.9363,
+        "posterior_sd": 0.6376,
+        "ci_95_lower": -2.186,
+        "ci_95_upper": 0.3135,
+        "baseline_intercept_alpha": 1.8078,
+        "base_reference_price_eur": 29.47
+      }
+    }
+  },
+  "competitor_guardrails": {
+    "Residencial_Basico": {
+      "competitor_avg_price_eur": 26.95,
+      "competitor_promo_active": false,
+      "recommended_max_price_eur": 32.88,
+      "recommended_min_price_eur": 21.56
+    },
+    "Familia_Convergente": {
+      "competitor_avg_price_eur": 50.12,
+      "competitor_promo_active": false,
+      "recommended_max_price_eur": 61.15,
+      "recommended_min_price_eur": 40.1
+    },
+    "PyME_Pro": {
+      "competitor_avg_price_eur": 76.08,
+      "competitor_promo_active": false,
+      "recommended_max_price_eur": 92.82,
+      "recommended_min_price_eur": 60.86
+    }
+  },
+  "segment_optimization": {
+    "Familia_Convergente": {
+      "segment": "Familia_Convergente",
+      "current_avg_price_eur": 52.66,
+      "optimal_price_eur": 61.15,
+      "price_delta_pct": 16.12,
+      "marginal_cost_eur": 18.21,
+      "baseline_monthly_churn_pct": 4.11,
+      "optimal_monthly_churn_pct": 4.68,
+      "baseline_12m_ltv_eur": 318.05,
+      "optimal_12m_ltv_eur": 382.42,
+      "ltv_ebitda_uplift_pct": 20.24,
+      "slsqp_converged": true,
+      "active_customers_in_sample": 45
+    },
+    "PyME_Pro": {
+      "segment": "PyME_Pro",
+      "current_avg_price_eur": 84.15,
+      "optimal_price_eur": 92.82,
+      "price_delta_pct": 10.3,
+      "marginal_cost_eur": 26.29,
+      "baseline_monthly_churn_pct": 3.85,
+      "optimal_monthly_churn_pct": 4.22,
+      "baseline_12m_ltv_eur": 542.87,
+      "optimal_12m_ltv_eur": 610.08,
+      "ltv_ebitda_uplift_pct": 12.38,
+      "slsqp_converged": true,
+      "active_customers_in_sample": 34
+    },
+    "Residencial_Basico": {
+      "segment": "Residencial_Basico",
+      "current_avg_price_eur": 30.02,
+      "optimal_price_eur": 32.88,
+      "price_delta_pct": 9.53,
+      "marginal_cost_eur": 11.64,
+      "baseline_monthly_churn_pct": 5.67,
+      "optimal_monthly_churn_pct": 6.13,
+      "baseline_12m_ltv_eur": 153.97,
+      "optimal_12m_ltv_eur": 172.96,
+      "ltv_ebitda_uplift_pct": 12.34,
+      "slsqp_converged": true,
+      "active_customers_in_sample": 71
+    }
+  },
+  "portfolio_summary": {
+    "baseline_portfolio_12m_ebitda_eur": 43701.7,
+    "optimal_portfolio_12m_ebitda_eur": 50231.78,
+    "net_ebitda_gain_eur": 6530.08,
+    "portfolio_ebitda_uplift_pct": 14.94
+  }
+}

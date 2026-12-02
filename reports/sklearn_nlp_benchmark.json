@@ -1,0 +1,56 @@
+{
+  "dataset": "raw_support_tickets.csv",
+  "total_tickets": 3120,
+  "unique_customers": 1111,
+  "cv_scheme": "GroupKFold(5, groups=customer_id)",
+  "sklearn_topic_classifier": {
+    "model": "TfidfVectorizer(1,2) + LogisticRegression",
+    "oof_accuracy": 1.0,
+    "oof_macro_f1": 1.0,
+    "top_ngrams_by_topic": {
+      "billing_shock": [
+        "there any",
+        "there",
+        "my current",
+        "loyalty",
+        "plan feels"
+      ],
+      "general_support": [
+        "upcoming",
+        "upcoming trip",
+        "trip",
+        "roaming for",
+        "roaming"
+      ],
+      "network_quality": [
+        "en",
+        "port",
+        "need",
+        "need help",
+        "my home"
+      ],
+      "plan_downgrade": [
+        "más",
+        "to",
+        "plan",
+        "revisar",
+        "un plan"
+      ]
+    }
+  },
+  "sklearn_churn_from_text_only": {
+    "model": "TfidfVectorizer(1,2) + LogisticRegression(balanced)",
+    "oof_roc_auc": 0.5129,
+    "insight": "Texto aislado sin elasticidad causal ni tarifa tiene poder limitado sobre churn."
+  },
+  "psi_estimation_comparison": {
+    "sklearn_tfidf_ridge": {
+      "spearman_rho_vs_latent": 0.5157,
+      "mae": 0.1001
+    },
+    "odysseus_absa_semantic": {
+      "spearman_rho_vs_latent": 0.3765,
+      "mae": 0.2179
+    }
+  }
+}

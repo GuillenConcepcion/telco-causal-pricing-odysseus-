@@ -1,0 +1,202 @@
+{
+  "price_psi_sensitivity_sample": [
+    {
+      "psi_band": "Inelastico (PSI=0.10)",
+      "price_delta_pct": -20.0,
+      "price_eur": 39.82,
+      "monthly_churn_pct": 2.86,
+      "ltv_12m_eur": 247.85
+    },
+    {
+      "psi_band": "Inelastico (PSI=0.10)",
+      "price_delta_pct": -17.5,
+      "price_eur": 41.06,
+      "monthly_churn_pct": 2.81,
+      "ltv_12m_eur": 261.05
+    },
+    {
+      "psi_band": "Inelastico (PSI=0.10)",
+      "price_delta_pct": -15.0,
+      "price_eur": 42.3,
+      "monthly_churn_pct": 2.77,
+      "ltv_12m_eur": 274.29
+    },
+    {
+      "psi_band": "Inelastico (PSI=0.10)",
+      "price_delta_pct": -12.5,
+      "price_eur": 43.55,
+      "monthly_churn_pct": 2.73,
+      "ltv_12m_eur": 287.56
+    },
+    {
+      "psi_band": "Inelastico (PSI=0.10)",
+      "price_delta_pct": -10.0,
+      "price_eur": 44.79,
+      "monthly_churn_pct": 2.68,
+      "ltv_12m_eur": 300.87
+    },
+    {
+      "psi_band": "Inelastico (PSI=0.10)",
+      "price_delta_pct": -7.5,
+      "price_eur": 46.04,
+      "monthly_churn_pct": 2.65,
+      "ltv_12m_eur": 314.22
+    }
+  ],
+  "competitor_war_sensitivity": [
+    {
+      "comp_shock_pct": -20.0,
+      "competitor_price_eur": 38.22,
+      "optimal_price_eur": 59.72,
+      "optimal_ltv_12m_eur": 463.46,
+      "optimal_churn_pct": 2.28
+    },
+    {
+      "comp_shock_pct": -15.0,
+      "competitor_price_eur": 40.61,
+      "optimal_price_eur": 59.72,
+      "optimal_ltv_12m_eur": 458.92,
+      "optimal_churn_pct": 2.43
+    },
+    {
+      "comp_shock_pct": -10.0,
+      "competitor_price_eur": 43.0,
+      "optimal_price_eur": 59.72,
+      "optimal_ltv_12m_eur": 454.42,
+      "optimal_churn_pct": 2.59
+    },
+    {
+      "comp_shock_pct": -5.0,
+      "competitor_price_eur": 45.39,
+      "optimal_price_eur": 59.72,
+      "optimal_ltv_12m_eur": 449.96,
+      "optimal_churn_pct": 2.74
+    },
+    {
+      "comp_shock_pct": -0.0,
+      "competitor_price_eur": 47.78,
+      "optimal_price_eur": 59.72,
+      "optimal_ltv_12m_eur": 445.54,
+      "optimal_churn_pct": 2.9
+    },
+    {
+      "comp_shock_pct": 5.0,
+      "competitor_price_eur": 50.17,
+      "optimal_price_eur": 59.72,
+      "optimal_ltv_12m_eur": 441.16,
+      "optimal_churn_pct": 3.05
+    },
+    {
+      "comp_shock_pct": 10.0,
+      "competitor_price_eur": 52.56,
+      "optimal_price_eur": 59.72,
+      "optimal_ltv_12m_eur": 436.82,
+      "optimal_churn_pct": 3.21
+    },
+    {
+      "comp_shock_pct": 15.0,
+      "competitor_price_eur": 54.95,
+      "optimal_price_eur": 59.72,
+      "optimal_ltv_12m_eur": 432.52,
+      "optimal_churn_pct": 3.37
+    }
+  ],
+  "pareto_frontier": [
+    {
+      "churn_cap_pct": 2.0,
+      "achieved_churn_pct": 3.96,
+      "optimal_price_eur": 59.72,
+      "optimal_ltv_eur": 416.66
+    },
+    {
+      "churn_cap_pct": 2.5,
+      "achieved_churn_pct": 3.96,
+      "optimal_price_eur": 59.72,
+      "optimal_ltv_eur": 416.66
+    },
+    {
+      "churn_cap_pct": 3.0,
+      "achieved_churn_pct": 3.96,
+      "optimal_price_eur": 59.72,
+      "optimal_ltv_eur": 416.66
+    },
+    {
+      "churn_cap_pct": 4.0,
+      "achieved_churn_pct": 3.96,
+      "optimal_price_eur": 59.72,
+      "optimal_ltv_eur": 416.66
+    },
+    {
+      "churn_cap_pct": 5.0,
+      "achieved_churn_pct": 3.96,
+      "optimal_price_eur": 59.72,
+      "optimal_ltv_eur": 416.66
+    },
+    {
+      "churn_cap_pct": 7.0,
+      "achieved_churn_pct": 3.96,
+      "optimal_price_eur": 59.72,
+      "optimal_ltv_eur": 416.66
+    }
+  ],
+  "tornado_impacts_eur": [
+    {
+      "factor": "Precio Competencia (+/-15%)",
+      "downside_eur": 12.84,
+      "upside_eur": -12.49
+    },
+    {
+      "factor": "Sensibilidad NLP (PSI 0.15 vs 0.85)",
+      "downside_eur": -22.53,
+      "upside_eur": 14.24
+    },
+    {
+      "factor": "Antig\u00fcedad Cliente (Tenure +/-50%)",
+      "downside_eur": -32.76,
+      "upside_eur": 24.92
+    },
+    {
+      "factor": "Costo Marginal (MC +/-20%)",
+      "downside_eur": -29.78,
+      "upside_eur": 29.77
+    }
+  ],
+  "tau_halflife_sensitivity": [
+    {
+      "half_life_days_tau": 7.0,
+      "psi_median": 0.2536,
+      "psi_iqr": 0.252,
+      "spearman_vs_latent": 0.3183
+    },
+    {
+      "half_life_days_tau": 15.0,
+      "psi_median": 0.2537,
+      "psi_iqr": 0.2528,
+      "spearman_vs_latent": 0.3175
+    },
+    {
+      "half_life_days_tau": 30.0,
+      "psi_median": 0.2537,
+      "psi_iqr": 0.2531,
+      "spearman_vs_latent": 0.316
+    },
+    {
+      "half_life_days_tau": 60.0,
+      "psi_median": 0.2538,
+      "psi_iqr": 0.2532,
+      "spearman_vs_latent": 0.3149
+    },
+    {
+      "half_life_days_tau": 90.0,
+      "psi_median": 0.2538,
+      "psi_iqr": 0.2533,
+      "spearman_vs_latent": 0.3148
+    }
+  ],
+  "figures_generated": [
+    "D:\\LabD\\Proyecto Odysseus\\experiments\\telco-causal-pricing-odysseus\\reports\\figures\\01_sensitivity_price_ltv_psi_bands.png",
+    "D:\\LabD\\Proyecto Odysseus\\experiments\\telco-causal-pricing-odysseus\\reports\\figures\\02_sensitivity_competitor_price_war.png",
+    "D:\\LabD\\Proyecto Odysseus\\experiments\\telco-causal-pricing-odysseus\\reports\\figures\\03_sensitivity_pareto_churn_cap_tornado.png",
+    "D:\\LabD\\Proyecto Odysseus\\experiments\\telco-causal-pricing-odysseus\\reports\\figures\\04_sensitivity_psi_halflife_decay.png"
+  ]
+}
